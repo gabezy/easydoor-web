@@ -72,6 +72,10 @@ export class AuthService {
     return this.permissions().includes('users.manage') || this.hasRole('ADMIN');
   }
 
+  canManageLockers(): boolean {
+    return this.hasRole('ADMIN');
+  }
+
   clearSession(): void {
     this.sessionState.set(null);
     this.storage.removeItem(STAFF_SESSION_KEY);
@@ -99,8 +103,8 @@ export class AuthService {
   private buildSession(token: TokenResponse, fallbackUsername: string): StaffSession {
     const claims = decodeTokenClaims(token.accessToken);
     const username = readStringClaim(claims, ['preferred_username', 'username', 'sub']) ?? fallbackUsername;
-    const roles = readStringArrayClaim(claims, ['roles', 'role', 'authorities']);
-    const permissions = readStringArrayClaim(claims, ['permissions', 'authorities', 'scope', 'scp']);
+    const roles = readStringArrayClaim(claims, ['roles', 'role', 'authorities',]);
+    const permissions = readStringArrayClaim(claims, ['permissions', 'groups', 'authorities', 'scope', 'scp']);
 
     return {
       accessToken: token.accessToken,

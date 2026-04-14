@@ -10,6 +10,7 @@ import {
   CreateBuildingRequest,
   CreateLockerRequest,
   LoginRequest,
+  Locker,
   Permission,
   RefreshTokenRequest,
   RegisterRequest,
@@ -82,8 +83,12 @@ export class ApiClientService {
     return this.http.post<void>(`${this.apiBaseUrl}/buildings`, payload);
   }
 
-  createLocker(payload: CreateLockerRequest): Observable<unknown> {
-    return this.http.post(`${this.apiBaseUrl}/lockers`, payload);
+  createLocker(payload: CreateLockerRequest): Observable<void> {
+    return this.http.post<void>(`${this.apiBaseUrl}/lockers`, payload);
+  }
+
+  getLockers(): Observable<Locker[]> {
+    return this.http.get<Locker[]>(`${this.apiBaseUrl}/lockers`);
   }
 
   getAppointments(filters: AppointmentFilters = {}): Observable<Appointment[]> {

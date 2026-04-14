@@ -13,6 +13,7 @@ export class StaffShellComponent {
 
   protected readonly displayName = this.auth.displayName;
   protected readonly canManageUsers = computed(() => this.auth.canManageUsers());
+  protected readonly canManageLockers = computed(() => this.auth.canManageLockers());
   protected readonly rolesLabel = computed(() => this.auth.roles().join(', ') || 'sem papel');
 
   logout(): void {

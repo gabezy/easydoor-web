@@ -1,0 +1,43 @@
+<section class="min-h-screen bg-[var(--color-ink)] px-6 py-16 text-[var(--color-paper)]">
+  <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_0.95fr]">
+    <article class="rounded-[2.4rem] bg-white/6 p-10 backdrop-blur">
+      <p class="text-sm uppercase tracking-[0.4em] text-[var(--color-accent-soft)]">Area da equipe</p>
+      <h1 class="mt-5 text-5xl font-semibold leading-tight">Funcionarios entram por aqui. Clientes ficam no fluxo publico.</h1>
+      <p class="mt-6 max-w-xl text-lg leading-8 text-white/72">
+        Admins e corretores compartilham o mesmo shell, com autorizacao por papel para controlar o que cada um pode operar.
+      </p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-white/10 p-5">
+          <strong class="text-lg">ADMIN</strong>
+          <p class="mt-2 text-sm text-white/70">Gerencia usuarios, imoveis, funcoes e toda a fila operacional.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 p-5">
+          <strong class="text-lg">CORRETOR</strong>
+          <p class="mt-2 text-sm text-white/70">Opera atendimentos e acompanha imoveis necessarios para a venda.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="rounded-[2.4rem] bg-[var(--color-paper)] p-8 text-[var(--color-ink)] shadow-[0_30px_80px_rgba(0,0,0,0.18)]">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="grid gap-4">
+        <h2 class="text-3xl font-semibold">Login de funcionarios</h2>
+        <p class="text-[var(--color-muted)]">Use as credenciais corporativas vinculadas ao backend.</p>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-[var(--color-muted)]">Usuario</span>
+          <input formControlName="username" class="rounded-2xl border border-black/10 px-4 py-3 outline-none" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-[var(--color-muted)]">Senha</span>
+          <input formControlName="password" type="password" class="rounded-2xl border border-black/10 px-4 py-3 outline-none" />
+        </label>
+        <button type="submit" [disabled]="form.invalid || submitting()" class="mt-2 rounded-full bg-[var(--color-ink)] px-5 py-3 font-semibold text-[var(--color-paper)] disabled:opacity-50">
+          {{ submitting() ? 'Entrando...' : 'Entrar na area interna' }}
+        </button>
+        @if (message()) {
+          <p class="text-sm text-[var(--color-accent)]">{{ message() }}</p>
+        }
+        <a routerLink="/" class="text-sm font-medium text-[var(--color-ink)]/70 underline-offset-4 hover:underline">Voltar para o site publico</a>
+      </form>
+    </article>
+  </div>
+</section>

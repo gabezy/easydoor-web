@@ -1,0 +1,52 @@
+<section class="px-6 py-16">
+  <div class="mx-auto max-w-7xl">
+    <app-section-title
+      eyebrow="Catalogo"
+      title="Imoveis organizados para descoberta rapida e visitas mais qualificadas."
+      description="Os filtros continuam no frontend, mas o catalogo agora depende somente da API."
+    />
+
+    <div class="mt-8 grid gap-4 rounded-[2rem] bg-white p-5 shadow-[0_20px_40px_rgba(13,27,42,0.06)] md:grid-cols-[1fr_220px]">
+      <input
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+        type="search"
+        placeholder="Buscar por nome, cidade ou bairro"
+        class="w-full rounded-2xl border border-black/10 bg-[var(--color-paper)] px-4 py-3 outline-none ring-0"
+      />
+      <select [ngModel]="stateFilter()" (ngModelChange)="stateFilter.set($event)" class="rounded-2xl border border-black/10 bg-[var(--color-paper)] px-4 py-3 outline-none">
+        <option value="">Todos os estados</option>
+        @for (state of states(); track state) {
+          <option [value]="state">{{ state }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      @for (property of filteredProperties(); track property.id) {
+        <article class="overflow-hidden rounded-[2rem] bg-white shadow-[0_22px_60px_rgba(13,27,42,0.08)]">
+          <div class="flex h-64 items-center justify-center bg-[var(--color-paper)] text-sm font-medium uppercase tracking-[0.3em] text-[var(--color-muted)]">
+            Imovel
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">{{ property.city }}/{{ property.state }}</p>
+              <span class="rounded-full bg-[var(--color-paper)] px-3 py-1 text-xs font-semibold uppercase">{{ property.area }} m²</span>
+            </div>
+            <h2 class="mt-4 text-2xl font-semibold">{{ property.name }}</h2>
+            <p class="mt-2 text-sm text-[var(--color-muted)]">{{ property.neighborhood }} · {{ property.city }}/{{ property.state }}</p>
+            <p class="mt-4 text-[var(--color-muted)]">{{ property.description || 'Sem descricao cadastrada.' }}</p>
+            <a [routerLink]="['/imoveis', property.id]" class="mt-6 inline-flex rounded-full border border-[var(--color-ink)] px-4 py-2 text-sm font-medium">
+              Abrir imovel
+            </a>
+          </div>
+        </article>
+      } @empty {
+        <article class="rounded-[2rem] bg-white p-8 shadow-[0_20px_40px_rgba(13,27,42,0.06)] lg:col-span-3">
+          <h2 class="text-2xl font-semibold">Nenhum imovel encontrado</h2>
+          <p class="mt-3 text-[var(--color-muted)]">A API nao retornou resultados para os filtros atuais.</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

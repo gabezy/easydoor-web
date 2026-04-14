@@ -1,0 +1,41 @@
+<section class="grid gap-6">
+  <article class="rounded-[2rem] bg-white p-6 shadow-[0_20px_40px_rgba(13,27,42,0.06)]">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Fila de visitas</p>
+        <h1 class="mt-2 text-3xl font-semibold">Agendamentos</h1>
+      </div>
+      <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)" class="rounded-full border border-black/10 px-4 py-3">
+        <option value="">Todos os status</option>
+        <option value="pendente">Pendente</option>
+        <option value="aprovado">Aprovado</option>
+        <option value="cancelado">Cancelado</option>
+        <option value="finalizado">Finalizado</option>
+      </select>
+    </div>
+
+    <div class="mt-6 grid gap-4">
+      @for (appointment of filteredAppointments(); track appointment.id) {
+        <article class="rounded-[1.5rem] border border-black/6 p-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-semibold">{{ appointment.client?.name }}</h2>
+              <p class="mt-2 text-sm text-[var(--color-muted)]">
+                {{ appointment.building?.name }} · {{ appointment.realEstateAgent?.name }}
+              </p>
+              <p class="mt-1 text-sm text-[var(--color-muted)]">{{ appointment.time | date: 'dd/MM/yyyy HH:mm' }}</p>
+            </div>
+            <app-status-pill [status]="appointmentStatus(appointment)" />
+          </div>
+          @if (canOperate(appointment)) {
+            <p class="mt-5 text-sm text-[var(--color-muted)]">O status exibido reflete exclusivamente o retorno atual da API.</p>
+          }
+        </article>
+      } @empty {
+        <article class="rounded-[1.5rem] border border-dashed border-black/10 p-5">
+          <p class="text-[var(--color-muted)]">Nenhum agendamento foi retornado pela API.</p>
+        </article>
+      }
+    </div>
+  </article>
+</section>

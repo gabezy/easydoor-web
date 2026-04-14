@@ -1,0 +1,25 @@
+<div class="min-h-screen bg-[var(--color-sand)] text-[var(--color-ink)]">
+  <header class="sticky top-0 z-20 border-b border-black/5 bg-[color:color-mix(in_srgb,var(--color-sand)_88%,white)]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a routerLink="/" class="flex items-center gap-3">
+        <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-ink)] text-sm font-bold uppercase tracking-[0.3em] text-[var(--color-paper)]">ED</span>
+        <span>
+          <strong class="block text-lg">EasyDoor</strong>
+          <span class="text-sm text-[var(--color-muted)]">Imobiliaria com operacao digital</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium md:flex">
+        <a routerLink="/" routerLinkActive="text-[var(--color-accent)]" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+        <a routerLink="/imoveis" routerLinkActive="text-[var(--color-accent)]">Imoveis</a>
+        <a routerLink="/cadastro" routerLinkActive="text-[var(--color-accent)]">Cadastro</a>
+        <a routerLink="/cliente/login" class="rounded-full border border-black/10 bg-white px-4 py-2">Area do cliente</a>
+        <a routerLink="/staff/login" class="rounded-full border border-[var(--color-ink)] px-4 py-2">Area da equipe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>

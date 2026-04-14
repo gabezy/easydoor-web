@@ -1,0 +1,33 @@
+<section class="min-h-screen bg-[var(--color-sand)] px-6 py-16">
+  <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_0.95fr]">
+    <article class="rounded-[2.4rem] bg-[var(--color-ink)] p-10 text-[var(--color-paper)]">
+      <p class="text-sm uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">Area do cliente</p>
+      <h1 class="mt-5 text-5xl font-semibold leading-tight">Acompanhe imoveis e registre apontamentos ligados ao seu interesse.</h1>
+      <p class="mt-6 text-lg leading-8 text-white/72">
+        O cliente autenticado pode navegar pelo catalogo privado e criar apontamentos com o payload
+        <code class="rounded bg-white/10 px-2 py-1 text-sm">time, clientId, realEstateAgentId, buildingId</code>.
+      </p>
+    </article>
+
+    <article class="rounded-[2.4rem] bg-white p-8 shadow-[0_30px_80px_rgba(13,27,42,0.12)]">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="grid gap-4">
+        <h2 class="text-3xl font-semibold text-[var(--color-ink)]">Entrar como cliente</h2>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-[var(--color-muted)]">Usuario</span>
+          <input formControlName="username" class="rounded-2xl border border-black/10 px-4 py-3 outline-none" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-[var(--color-muted)]">Senha</span>
+          <input formControlName="password" type="password" class="rounded-2xl border border-black/10 px-4 py-3 outline-none" />
+        </label>
+        <button type="submit" [disabled]="form.invalid || submitting()" class="rounded-full bg-[var(--color-ink)] px-5 py-3 font-semibold text-[var(--color-paper)] disabled:opacity-50">
+          {{ submitting() ? 'Entrando...' : 'Entrar na area do cliente' }}
+        </button>
+        @if (message()) {
+          <p class="text-sm text-[var(--color-accent)]">{{ message() }}</p>
+        }
+        <a routerLink="/cadastro" class="text-sm font-medium text-[var(--color-muted)] underline-offset-4 hover:underline">Criar conta de cliente</a>
+      </form>
+    </article>
+  </div>
+</section>

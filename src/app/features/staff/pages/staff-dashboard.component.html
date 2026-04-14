@@ -1,0 +1,46 @@
+<section class="grid gap-6">
+  <div class="grid gap-4 md:grid-cols-3">
+    <article class="rounded-[2rem] bg-white p-6 shadow-[0_20px_40px_rgba(13,27,42,0.06)]">
+      <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Imoveis</p>
+      <strong class="mt-3 block text-4xl font-semibold">{{ buildings().length }}</strong>
+      <p class="mt-2 text-[var(--color-muted)]">Base pronta para operar catalogo e atendimento.</p>
+    </article>
+    <article class="rounded-[2rem] bg-white p-6 shadow-[0_20px_40px_rgba(13,27,42,0.06)]">
+      <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Pendentes</p>
+      <strong class="mt-3 block text-4xl font-semibold">{{ pendingCount() }}</strong>
+      <p class="mt-2 text-[var(--color-muted)]">Agendamentos aguardando decisao da equipe.</p>
+    </article>
+    <article class="rounded-[2rem] bg-white p-6 shadow-[0_20px_40px_rgba(13,27,42,0.06)]">
+      <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Perfil ativo</p>
+      <strong class="mt-3 block text-4xl font-semibold">{{ auth.roles().join(' / ') || 'sem papel' }}</strong>
+      <p class="mt-2 text-[var(--color-muted)]">Permissoes dinamicas controlam as acoes do painel.</p>
+    </article>
+  </div>
+
+  <article class="rounded-[2rem] bg-white p-6 shadow-[0_20px_40px_rgba(13,27,42,0.06)]">
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Fila recente</p>
+        <h2 class="mt-2 text-2xl font-semibold">Ultimos agendamentos</h2>
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-4">
+      @for (appointment of appointments().slice(0, 4); track appointment.id) {
+        <article class="grid gap-3 rounded-[1.5rem] border border-black/6 p-5 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <h3 class="text-lg font-semibold">{{ appointment.client?.name }}</h3>
+            <p class="mt-1 text-sm text-[var(--color-muted)]">
+              {{ appointment.building?.name }} · {{ appointment.realEstateAgent?.name }}
+            </p>
+          </div>
+          <app-status-pill [status]="appointmentStatus(appointment)" />
+        </article>
+      } @empty {
+        <article class="rounded-[1.5rem] border border-black/6 p-5">
+          <p class="text-[var(--color-muted)]">Sem agendamentos marcaddos.</p>
+        </article>
+      }
+    </div>
+  </article>
+</section>

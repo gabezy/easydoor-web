@@ -1,0 +1,66 @@
+<section class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+  <article class="rounded-[2rem] bg-white p-6 shadow-[0_20px_40px_rgba(13,27,42,0.06)]">
+    <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Base de imoveis</p>
+    <h1 class="mt-2 text-3xl font-semibold">Catalogo operacional</h1>
+    <div class="mt-6 grid gap-4">
+      @for (building of buildings(); track building.id) {
+        <article class="rounded-[1.5rem] border border-black/6 p-5">
+          <div>
+            <h2 class="text-xl font-semibold">{{ building.name }}</h2>
+            <p class="mt-2 text-sm text-[var(--color-muted)]">{{ building.address?.city }}/{{ building.address?.state }} · {{ building.area }} m²</p>
+          </div>
+          <p class="mt-4 text-[var(--color-muted)]">{{ building.description }}</p>
+        </article>
+      } @empty {
+        <article class="rounded-[1.5rem] border border-dashed border-black/10 p-5">
+          <p class="text-[var(--color-muted)]">Sem imóveis cadastrados.</p>
+        </article>
+      }
+    </div>
+  </article>
+
+  <article class="rounded-[2rem] bg-[var(--color-ink)] p-6 text-[var(--color-paper)] shadow-[0_20px_40px_rgba(13,27,42,0.12)]">
+    <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent-soft)]">Cadastro</p>
+    <h2 class="mt-2 text-3xl font-semibold">Novo imovel</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="mt-6 grid gap-4">
+      <label class="grid gap-2">
+        <span class="text-sm uppercase tracking-[0.2em] text-white/70">Nome</span>
+        <input formControlName="name" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+      </label>
+      <label class="grid gap-2">
+        <span class="text-sm uppercase tracking-[0.2em] text-white/70">Descricao</span>
+        <textarea formControlName="description" rows="4" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none"></textarea>
+      </label>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Area</span>
+          <input formControlName="area" type="number" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Locker ID</span>
+          <input formControlName="lockerId" type="number" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Cidade</span>
+          <input formControlName="city" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Estado</span>
+          <input formControlName="state" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+      </div>
+      <label class="grid gap-2">
+        <span class="text-sm uppercase tracking-[0.2em] text-white/70">Endereco</span>
+        <input formControlName="address" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+      </label>
+      <button type="submit" [disabled]="form.invalid || submitting()" class="rounded-full bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-ink)] disabled:opacity-50">
+        {{ submitting() ? 'Salvando...' : 'Cadastrar imovel' }}
+      </button>
+      @if (message()) {
+        <p class="text-sm text-[var(--color-accent-soft)]">{{ message() }}</p>
+      }
+    </form>
+  </article>
+</section>

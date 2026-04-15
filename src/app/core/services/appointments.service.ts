@@ -3,6 +3,7 @@ import { catchError, map, Observable, of, throwError } from 'rxjs';
 import { ApiClientService } from '../api/api-client.service';
 import {
   Appointment,
+  AppointmentApprovalRequest,
   AppointmentFilters,
   AppointmentStatus,
   AppointmentStatusAction,
@@ -25,8 +26,17 @@ export class AppointmentsService {
     return this.api.createAppointment(payload);
   }
 
-  applyStatusAction(appointmentId: number, action: AppointmentStatusAction): Observable<Appointment | null> {
-    return throwError(() => new Error(`A API atual nao oferece suporte para a acao "${action}" no agendamento ${appointmentId}.`));
+  applyStatusAction(appointmentId: number, action: AppointmentStatusAction, approvedUserId: number): Observable<Appointment | null> {
+    if (action === 'finish') {
+      return throwError(() => new Error(`A acao "${action}" nao esta disponivel para este fluxo.`));
+    }
+
+    const payload: AppointmentApprovalRequest = {
+      approvedUserId,
+      approved: action === 'approve',
+    };
+
+    return this.api.updateAppointmentApproval(appointmentId, payload).pipe(catchError(() => of(null)));
   }
 
   deriveStatus(appointment: Appointment): AppointmentStatus {

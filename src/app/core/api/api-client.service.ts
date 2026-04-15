@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { API_BASE_URL } from '../config/app.tokens';
 import {
   Appointment,
+  AppointmentApprovalRequest,
   AppointmentFilters,
   Building,
   CreateAppointmentRequest,
@@ -119,5 +120,9 @@ export class ApiClientService {
 
   createAppointment(payload: CreateAppointmentRequest): Observable<void> {
     return this.http.post<void>(`${this.apiBaseUrl}/appointments`, payload);
+  }
+
+  updateAppointmentApproval(id: number, payload: AppointmentApprovalRequest): Observable<Appointment> {
+    return this.http.patch<Appointment>(`${this.apiBaseUrl}/appointments/${id}/approval`, payload);
   }
 }

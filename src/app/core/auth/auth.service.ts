@@ -5,7 +5,7 @@ import { ApiClientService } from '../api/api-client.service';
 import { LoginRequest, StaffSession, TokenResponse } from '../api/api-types';
 import { BrowserStorageService } from '../platform/browser-storage.service';
 import { STAFF_SESSION_KEY } from '../state/session.constants';
-import { decodeTokenClaims, readStringArrayClaim, readStringClaim } from './token-claims.util';
+import { decodeTokenClaims, readNumberClaim, readStringArrayClaim, readStringClaim } from './token-claims.util';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -20,6 +20,7 @@ export class AuthService {
     const session = this.sessionState();
     return !!session && session.expiresAt > Date.now();
   });
+  readonly userId = computed(() => this.sessionState()?.userId ?? null);
   readonly roles = computed(() => this.sessionState()?.roles ?? []);
   readonly permissions = computed(() => this.sessionState()?.permissions ?? []);
   readonly displayName = computed(() => this.sessionState()?.username ?? 'Equipe EasyDoor');
@@ -80,6 +81,10 @@ export class AuthService {
     return this.hasRole('ADMIN');
   }
 
+  canApproveAppointments(): boolean {
+    return this.hasRole('ADMIN') || this.permissions().includes('APPROVE_APPOINTMENTS');
+  }
+
   clearSession(): void {
     this.sessionState.set(null);
     this.storage.removeItem(STAFF_SESSION_KEY);
@@ -111,6 +116,7 @@ export class AuthService {
     const permissions = readStringArrayClaim(claims, ['permissions', 'groups', 'authorities', 'scope', 'scp']);
 
     return {
+      userId: readNumberClaim(claims, ['userId', 'user_id', 'id']),
       accessToken: token.accessToken,
       refreshToken: token.refreshToken,
       expiresAt: Date.now() + token.expiresIn * 1000,

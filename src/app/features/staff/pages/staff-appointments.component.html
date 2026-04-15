@@ -28,7 +28,14 @@
             <app-status-pill [status]="appointmentStatus(appointment)" />
           </div>
           @if (canOperate(appointment)) {
-            <p class="mt-5 text-sm text-[var(--color-muted)]">O status exibido reflete exclusivamente o retorno atual da API.</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button type="button" (click)="applyAction(appointment.id ?? 0, 'approve')" class="rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
+                Aprovar
+              </button>
+              <button type="button" (click)="applyAction(appointment.id ?? 0, 'reject')" class="rounded-full bg-rose-100 px-4 py-2 text-sm font-semibold text-rose-700">
+                Reprovar
+              </button>
+            </div>
           }
         </article>
       } @empty {
@@ -37,5 +44,8 @@
         </article>
       }
     </div>
+    @if (message()) {
+      <p class="mt-4 text-sm text-[var(--color-accent)]">{{ message() }}</p>
+    }
   </article>
 </section>

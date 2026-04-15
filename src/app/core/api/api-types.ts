@@ -202,6 +202,10 @@ export interface Appointment {
 }
 
 export type AppointmentStatus = 'pendente' | 'aprovado' | 'cancelado' | 'finalizado';
+export interface AppointmentApprovalRequest {
+  approvedUserId: number;
+  approved: boolean;
+}
 
 export interface PropertyListItem {
   id: number;
@@ -218,6 +222,7 @@ export interface PropertyListItem {
 export type AppointmentStatusAction = 'approve' | 'reject' | 'finish';
 
 export interface StaffSession {
+  userId: number | null;
   accessToken: string;
   refreshToken: string;
   expiresAt: number;

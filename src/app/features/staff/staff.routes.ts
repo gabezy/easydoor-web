@@ -22,6 +22,11 @@ export const staffRoutes: Routes = [
         loadComponent: () => import('./pages/staff-appointments.component').then((m) => m.StaffAppointmentsComponent),
       },
       {
+        path: 'corretores',
+        canActivate: [staffRoleGuard(['ADMIN'])],
+        loadComponent: () => import('./pages/staff-agents.component').then((m) => m.StaffAgentsComponent),
+      },
+      {
         path: 'lockers',
         canActivate: [staffRoleGuard(['ADMIN'])],
         loadComponent: () => import('./pages/staff-lockers.component').then((m) => m.StaffLockersComponent),

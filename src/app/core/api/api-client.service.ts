@@ -9,10 +9,12 @@ import {
   CreateAppointmentRequest,
   CreateBuildingRequest,
   CreateLockerRequest,
+  CreateRealEstateAgentRequest,
   LoginRequest,
   Locker,
   Permission,
   RefreshTokenRequest,
+  RealEstateAgentListItem,
   RegisterRequest,
   Role,
   SimpleMessageResponse,
@@ -89,6 +91,14 @@ export class ApiClientService {
 
   getLockers(): Observable<Locker[]> {
     return this.http.get<Locker[]>(`${this.apiBaseUrl}/lockers`);
+  }
+
+  getRealEstateAgents(): Observable<RealEstateAgentListItem[]> {
+    return this.http.get<RealEstateAgentListItem[]>(`${this.apiBaseUrl}/real-estate-agents`);
+  }
+
+  createRealEstateAgent(payload: CreateRealEstateAgentRequest): Observable<void> {
+    return this.http.post<void>(`${this.apiBaseUrl}/real-estate-agents`, payload);
   }
 
   getAppointments(filters: AppointmentFilters = {}): Observable<Appointment[]> {

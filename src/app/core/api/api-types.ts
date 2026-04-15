@@ -111,6 +111,25 @@ export interface RealEstateAgent {
   updatedAt?: string | null;
 }
 
+export interface RealEstateAgentListItem {
+  id?: number;
+  name?: string;
+  cnpj?: string;
+  creci?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  country?: string;
+  zipCode?: string;
+  userId?: number;
+  username?: string;
+  email?: string;
+  active?: boolean;
+  createdAt?: string;
+  updatedAt?: string | null;
+}
+
 export interface Locker {
   id?: number;
   serialNumber?: string;
@@ -147,9 +166,20 @@ export interface CreateLockerRequest {
   coordinates: Coordinates;
 }
 
+export interface CreateRealEstateAgentRequest {
+  name: string;
+  cnpj: string;
+  creci: string;
+  phone: string;
+  username: string;
+  email: string;
+  password: string;
+  address: Address;
+}
+
 export interface CreateAppointmentRequest {
   time: string;
-  clientId: number;
+  userId: number;
   realEstateAgentId: number;
   buildingId: number;
 }
@@ -202,7 +232,7 @@ export interface ClientSession {
   refreshToken: string;
   expiresAt: number;
   tokenType: string;
-  clientId: number | null;
+  userId: number | null;
   username: string;
   email: string;
   name: string;
@@ -212,6 +242,7 @@ export interface ClientSession {
 export interface AppointmentFilters {
   buildingId?: number;
   realEstateAgentId?: number;
+  userId?: number;
   clientId?: number;
   dateFrom?: string;
   dateTo?: string;

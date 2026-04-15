@@ -76,6 +76,10 @@ export class AuthService {
     return this.hasRole('ADMIN');
   }
 
+  canManageAgents(): boolean {
+    return this.hasRole('ADMIN');
+  }
+
   clearSession(): void {
     this.sessionState.set(null);
     this.storage.removeItem(STAFF_SESSION_KEY);

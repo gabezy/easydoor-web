@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { ClientAuthService } from '../../../core/auth/client-auth.service';
 import { AppointmentsService } from '../../../core/services/appointments.service';
 import { BuildingsService } from '../../../core/services/buildings.service';
+import { RealEstateAgentsService } from '../../../core/services/real-estate-agents.service';
+import { SelectFieldComponent } from '../../../shared/ui/select-field.component';
+import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-client-note-create',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SelectFieldComponent, JsonPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './client-note-create.component.html',
 })
@@ -19,6 +22,7 @@ export class ClientNoteCreateComponent {
   private readonly buildingsService = inject(BuildingsService);
   private readonly appointmentsService = inject(AppointmentsService);
   private readonly clientAuth = inject(ClientAuthService);
+  private readonly agentsService = inject(RealEstateAgentsService);
   private readonly formBuilder = inject(FormBuilder);
   private readonly router = inject(Router);
 
@@ -26,8 +30,17 @@ export class ClientNoteCreateComponent {
   protected readonly message = signal('');
   protected readonly propertyId = computed(() => Number(this.id()));
   protected readonly property = toSignal(
-    toObservable(this.propertyId).pipe(switchMap((id) => this.buildingsService.getPropertyById(id))),
+    toObservable(this.propertyId).pipe(
+      switchMap((id) => this.buildingsService.getPropertyById(id)),
+    ),
     { initialValue: null },
+  );
+  protected readonly agents = toSignal(this.agentsService.getAgents(), { initialValue: [] });
+  protected readonly agentOptions = computed(() =>
+    this.agents().map((agent) => ({
+      value: agent.id ?? 0,
+      label: agent.name ?? agent.username ?? agent.email ?? `Corretor ${agent.id ?? ''}`,
+    })),
   );
 
   protected readonly form = this.formBuilder.nonNullable.group({
@@ -35,26 +48,13 @@ export class ClientNoteCreateComponent {
     realEstateAgentId: [0, [Validators.required, Validators.min(1)]],
   });
 
-  protected readonly payloadPreview = computed(() =>
-    JSON.stringify(
-      {
-        time: this.form.getRawValue().time ? new Date(this.form.getRawValue().time).toISOString() : '',
-        clientId: this.clientAuth.clientId() ?? 0,
-        realEstateAgentId: Number(this.form.getRawValue().realEstateAgentId),
-        buildingId: this.propertyId(),
-      },
-      null,
-      2,
-    ),
-  );
-
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    const clientId = this.clientAuth.clientId();
+    const clientId = this.clientAuth.userId();
     if (!clientId) {
       this.message.set('Sessao do cliente nao encontrada.');
       return;
@@ -67,7 +67,7 @@ export class ClientNoteCreateComponent {
     this.appointmentsService
       .createAppointment({
         time: this.formatAppointmentTime(value.time),
-        clientId,
+        userId: clientId,
         realEstateAgentId: Number(value.realEstateAgentId),
         buildingId: this.propertyId(),
       })

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { catchError, Observable, of, switchMap } from 'rxjs';
+import { catchError, map, Observable, of, switchMap } from 'rxjs';
 import { ApiClientService } from '../api/api-client.service';
 import { UpdateUserRequest, User } from '../api/api-types';
 
@@ -9,6 +9,10 @@ export class UsersService {
 
   getUsers(): Observable<User[]> {
     return this.api.getUsers().pipe(catchError(() => of([])));
+  }
+
+  getAgents(): Observable<User[]> {
+    return this.getUsers().pipe(map((users) => users.filter((user) => (user.roleNames ?? []).includes('CORRETOR'))));
   }
 
   updateUser(id: number, payload: UpdateUserRequest): Observable<User | null> {

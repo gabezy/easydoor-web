@@ -20,7 +20,7 @@ export class ClientAuthService {
     const session = this.sessionState();
     return !!session && session.expiresAt > Date.now();
   });
-  readonly clientId = computed(() => this.sessionState()?.clientId ?? null);
+  readonly userId = computed(() => this.sessionState()?.userId ?? null);
   readonly displayName = computed(() => this.sessionState()?.name ?? 'Cliente EasyDoor');
 
   login(credentials: LoginRequest): Observable<ClientSession> {
@@ -116,7 +116,7 @@ export class ClientAuthService {
       refreshToken: token.refreshToken,
       expiresAt: Date.now() + token.expiresIn * 1000,
       tokenType: token.tokenType,
-      clientId: readNumberClaim(claims, ['clientId', 'client_id', 'userId', 'user_id', 'id']),
+      userId: readNumberClaim(claims, ['clientId', 'client_id', 'userId', 'user_id', 'id']),
       username: readStringClaim(claims, ['preferred_username', 'username', 'sub']) ?? fallback.username ?? '',
       email: readStringClaim(claims, ['email']) ?? fallback.email ?? '',
       name: readStringClaim(claims, ['name', 'given_name']) ?? fallback.name ?? fallback.username ?? '',

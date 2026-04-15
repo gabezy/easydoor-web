@@ -16,10 +16,10 @@ export class ClientNotesComponent {
   private readonly clientAuth = inject(ClientAuthService);
   private readonly appointmentsService = inject(AppointmentsService);
 
-  protected readonly clientId = computed(() => this.clientAuth.clientId() ?? 0);
+  protected readonly userId = computed(() => this.clientAuth.userId() ?? 0);
   protected readonly appointments = toSignal(
-    toObservable(this.clientId).pipe(
-      switchMap((clientId) => (clientId ? this.appointmentsService.getClientAppointments(clientId) : of([]))),
+    toObservable(this.userId).pipe(
+      switchMap((userId) => (userId ? this.appointmentsService.getClientAppointments(userId) : of([]))),
     ),
     { initialValue: [] },
   );

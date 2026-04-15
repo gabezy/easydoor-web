@@ -5,10 +5,13 @@ import { Router } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { AppointmentsService } from '../../../core/services/appointments.service';
 import { BuildingsService } from '../../../core/services/buildings.service';
+import { RealEstateAgentsService } from '../../../core/services/real-estate-agents.service';
+import { SelectFieldComponent } from '../../../shared/ui/select-field.component';
+import { ClientAuthService } from '../../../core/auth/client-auth.service';
 
 @Component({
   selector: 'app-property-detail',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SelectFieldComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './property-detail.component.html',
 })
@@ -17,8 +20,10 @@ export class PropertyDetailComponent {
 
   private readonly buildingsService = inject(BuildingsService);
   private readonly appointmentsService = inject(AppointmentsService);
+  private readonly agentsService = inject(RealEstateAgentsService);
   private readonly formBuilder = inject(FormBuilder);
   private readonly router = inject(Router);
+  private readonly clientAuth = inject(ClientAuthService);
 
   protected readonly submitting = signal(false);
   protected readonly feedback = signal('');
@@ -27,9 +32,15 @@ export class PropertyDetailComponent {
     toObservable(this.propertyId).pipe(switchMap((id) => this.buildingsService.getPropertyById(id))),
     { initialValue: null },
   );
+  protected readonly agents = toSignal(this.agentsService.getAgents(), { initialValue: [] });
+  protected readonly agentOptions = computed(() =>
+    this.agents().map((agent) => ({
+      value: agent.id ?? 0,
+      label: agent.name ?? agent.username ?? agent.email ?? `Corretor ${agent.id ?? ''}`,
+    })),
+  );
 
   protected readonly form = this.formBuilder.nonNullable.group({
-    clientId: [0, [Validators.required, Validators.min(1)]],
     realEstateAgentId: [0, [Validators.required, Validators.min(1)]],
     time: ['', Validators.required],
   });
@@ -47,7 +58,7 @@ export class PropertyDetailComponent {
     this.appointmentsService
       .createAppointment({
         buildingId: this.propertyId(),
-        clientId: Number(value.clientId),
+        userId: this.clientAuth.userId()!,
         realEstateAgentId: Number(value.realEstateAgentId),
         time: this.formatAppointmentTime(value.time),
       })

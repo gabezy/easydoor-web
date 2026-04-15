@@ -36,10 +36,14 @@
           <span class="text-sm uppercase tracking-[0.2em] text-white/70">Area</span>
           <input formControlName="area" type="number" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
         </label>
-        <label class="grid gap-2">
-          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Locker ID</span>
-          <input formControlName="lockerId" type="number" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
-        </label>
+        <app-select-field
+          formControlName="lockerId"
+          label="Locker"
+          placeholder="Selecione um locker"
+          [options]="lockerOptions()"
+          appearance="dark"
+          valueType="number"
+        />
       </div>
       <div class="grid gap-4 md:grid-cols-2">
         <label class="grid gap-2">

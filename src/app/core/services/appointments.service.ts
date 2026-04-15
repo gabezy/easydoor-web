@@ -45,7 +45,7 @@ export class AppointmentsService {
     return 'pendente';
   }
 
-  getClientAppointments(clientId: number): Observable<Appointment[]> {
-    return this.getAppointments({ clientId });
+  getClientAppointments(userId: number): Observable<Appointment[]> {
+    return this.getAppointments({ userId });
   }
 }

@@ -1,0 +1,110 @@
+<section class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+  <article class="rounded-[2rem] bg-white p-6 shadow-[0_20px_40px_rgba(13,27,42,0.06)]">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Administracao</p>
+        <h1 class="mt-2 text-3xl font-semibold">Corretores cadastrados</h1>
+      </div>
+      <span class="rounded-full bg-[var(--color-paper)] px-4 py-2 text-sm font-semibold uppercase">
+        {{ agents().length }} itens
+      </span>
+    </div>
+
+    <div class="mt-6 grid gap-4">
+      @for (agent of agents(); track agent.id ?? agent.username) {
+        <article class="rounded-[1.5rem] border border-black/6 p-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-semibold">{{ agent.name || 'Corretor sem nome' }}</h2>
+              <p class="mt-2 text-sm text-[var(--color-muted)]">{{ agent.email || 'Email nao informado' }}</p>
+            </div>
+            <span class="rounded-full bg-[var(--color-paper)] px-3 py-1 text-xs font-semibold uppercase">
+              {{ agent.active ? 'Ativo' : 'Inativo' }}
+            </span>
+          </div>
+          <div class="mt-4 grid gap-2 text-sm text-[var(--color-muted)]">
+            <p>Username: {{ agent.username || '-' }}</p>
+            <p>CRECI: {{ agent.creci || '-' }} · CNPJ: {{ agent.cnpj || '-' }}</p>
+            <p>Telefone: {{ agent.phone || '-' }}</p>
+            <p>{{ agent.address || '-' }} · {{ agent.city || '-' }}/{{ agent.state || '-' }}</p>
+          </div>
+        </article>
+      } @empty {
+        <article class="rounded-[1.5rem] border border-dashed border-black/10 p-5">
+          <h2 class="text-xl font-semibold">Nenhum corretor encontrado</h2>
+        </article>
+      }
+    </div>
+  </article>
+
+  <article class="rounded-[2rem] bg-[var(--color-ink)] p-6 text-[var(--color-paper)] shadow-[0_20px_40px_rgba(13,27,42,0.12)]">
+    <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent-soft)]">Novo corretor</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="mt-6 grid gap-4">
+      <label class="grid gap-2">
+        <span class="text-sm uppercase tracking-[0.2em] text-white/70">Nome</span>
+        <input formControlName="name" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+      </label>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">CNPJ</span>
+          <input formControlName="cnpj" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">CRECI</span>
+          <input formControlName="creci" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+      </div>
+      <label class="grid gap-2">
+        <span class="text-sm uppercase tracking-[0.2em] text-white/70">Telefone</span>
+        <input formControlName="phone" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+      </label>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Username</span>
+          <input formControlName="username" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Email</span>
+          <input formControlName="email" type="email" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+      </div>
+      <label class="grid gap-2">
+        <span class="text-sm uppercase tracking-[0.2em] text-white/70">Senha</span>
+        <input formControlName="password" type="password" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+      </label>
+      <label class="grid gap-2">
+        <span class="text-sm uppercase tracking-[0.2em] text-white/70">Endereco</span>
+        <input formControlName="address" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+      </label>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Cidade</span>
+          <input formControlName="city" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Estado</span>
+          <input formControlName="state" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">Pais</span>
+          <input formControlName="country" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm uppercase tracking-[0.2em] text-white/70">CEP</span>
+          <input formControlName="zipCode" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
+        </label>
+      </div>
+
+      <button type="submit" [disabled]="form.invalid || submitting()" class="rounded-full bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-ink)] disabled:opacity-50">
+        {{ submitting() ? 'Salvando...' : 'Cadastrar corretor' }}
+      </button>
+
+      @if (message()) {
+        <p class="text-sm text-[var(--color-accent-soft)]">{{ message() }}</p>
+      }
+    </form>
+  </article>
+</section>

@@ -44,8 +44,8 @@ export class AppointmentsService {
       return 'finalizado';
     }
 
-    if (appointment.canceledAt) {
-      return 'cancelado';
+    if (appointment.rejectedAt) {
+      return 'reprovado';
     }
 
     if (appointment.approvedAt) {

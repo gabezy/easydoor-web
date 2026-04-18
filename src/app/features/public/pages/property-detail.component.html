@@ -25,30 +25,16 @@
         <aside class="rounded-[2rem] bg-[var(--color-ink)] p-8 text-[var(--color-paper)] shadow-[0_25px_60px_rgba(13,27,42,0.16)]">
           <p class="text-sm uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">Agendar visita</p>
           <h2 class="mt-4 text-3xl font-semibold">Envie o pedido e conecte-se com um corretor.</h2>
-          <form [formGroup]="form" (ngSubmit)="submit()" class="mt-8 grid gap-4">
-            <label class="grid gap-2">
-              <span class="text-sm uppercase tracking-[0.2em] text-white/70">Seu ID de cliente</span>
-              <input formControlName="clientId" type="number" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
-            </label>
-            <app-select-field
-              formControlName="realEstateAgentId"
-              label="Corretor"
-              placeholder="Selecione um corretor"
-              [options]="agentOptions()"
-              appearance="dark"
-              valueType="number"
-            />
-            <label class="grid gap-2">
-              <span class="text-sm uppercase tracking-[0.2em] text-white/70">Data e hora</span>
-              <input formControlName="time" type="datetime-local" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 outline-none" />
-            </label>
-            <button type="submit" [disabled]="form.invalid || submitting()" class="mt-2 rounded-full bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-ink)] disabled:opacity-50">
-              {{ submitting() ? 'Enviando...' : 'Solicitar visita' }}
-            </button>
-            @if (feedback()) {
-              <p class="text-sm text-[var(--color-accent-soft)]">{{ feedback() }}</p>
-            }
-          </form>
+          <p class="mt-4 text-sm leading-6 text-white/75">
+            Já tem cadastro? Entre na sua conta para acompanhar solicitações e acessar a área do cliente.
+          </p>
+          <a
+            routerLink="/cliente/login"
+            class="mt-8 inline-flex items-center justify-center rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ink)]"
+            aria-label="Entrar na área do cliente"
+          >
+            Entrar na área do cliente
+          </a>
         </aside>
       </div>
     } @else {

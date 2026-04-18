@@ -38,9 +38,9 @@ export class ClientLoginComponent {
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/cliente';
         void this.router.navigateByUrl(returnUrl);
       },
-      error: () => {
+      error: err => {
         this.submitting.set(false);
-        this.message.set('Nao foi possivel entrar. Verifique se o cliente ja possui cadastro.');
+        this.message.set(err.message ?? 'Nao foi possivel entrar. Verifique se o cliente ja possui cadastro.');
       },
     });
   }

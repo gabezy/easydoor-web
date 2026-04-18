@@ -3,7 +3,6 @@
     <app-section-title
       eyebrow="Catalogo"
       title="Imoveis organizados para descoberta rapida e visitas mais qualificadas."
-      description="Os filtros continuam no frontend, mas o catalogo agora depende somente da API."
     />
 
     <div class="mt-8 grid gap-4 rounded-[2rem] bg-white p-5 shadow-[0_20px_40px_rgba(13,27,42,0.06)] md:grid-cols-[1fr_220px]">
@@ -44,7 +43,6 @@
       } @empty {
         <article class="rounded-[2rem] bg-white p-8 shadow-[0_20px_40px_rgba(13,27,42,0.06)] lg:col-span-3">
           <h2 class="text-2xl font-semibold">Nenhum imovel encontrado</h2>
-          <p class="mt-3 text-[var(--color-muted)]">A API nao retornou resultados para os filtros atuais.</p>
         </article>
       }
     </div>

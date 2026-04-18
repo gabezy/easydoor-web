@@ -28,8 +28,8 @@
           <p class="mt-4 text-[var(--color-muted)]">{{ property.description || 'Sem descricao cadastrada.' }}</p>
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
             <span class="rounded-full bg-[var(--color-paper)] px-3 py-1 text-xs font-semibold uppercase">{{ property.area }} m²</span>
-            <a [routerLink]="['/cliente/imoveis', property.id, 'apontamento']" class="rounded-full bg-[var(--color-ink)] px-4 py-2 text-sm font-semibold text-[var(--color-paper)]">
-              Criar apontamento
+            <a [routerLink]="['/cliente/imoveis', property.id, 'apontamento']" class="rounded-full px-4 py-2 text-sm font-semibold text-[var(--color-paper)]">
+              Agendar visita
             </a>
           </div>
         </div>

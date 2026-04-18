@@ -6,8 +6,8 @@
         <h1 class="text-3xl font-semibold text-[var(--color-ink)]">Bem-vindo, {{ displayName() }}</h1>
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a routerLink="/cliente" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="bg-[var(--color-ink)] text-[var(--color-paper)]" class="rounded-full border border-black/10 px-4 py-2">Imoveis</a>
-        <a routerLink="/cliente/apontamentos" routerLinkActive="bg-[var(--color-ink)] text-[var(--color-paper)]" class="rounded-full border border-black/10 px-4 py-2">Meus apontamentos</a>
+        <a routerLink="/cliente" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="border-[var(--color-ink)] border-3 text-[var(--color-paper)]" class="rounded-full border border-black/10 px-4 py-2">Imoveis</a>
+        <a routerLink="/cliente/apontamentos" routerLinkActive="border-[var(--color-ink)] border-3 text-[var(--color-paper)]" class="rounded-full border border-black/10 px-4 py-2">Meus apontamentos</a>
         <a routerLink="/" class="rounded-full border border-black/10 px-4 py-2">Site publico</a>
         <button type="button" (click)="logout()" class="rounded-full bg-[var(--color-ink)] px-4 py-2 text-[var(--color-paper)]">Sair</button>
       </div>

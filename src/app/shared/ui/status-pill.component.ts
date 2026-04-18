@@ -18,7 +18,7 @@ export class StatusPillComponent {
     switch (this.status()) {
       case 'aprovado':
         return `${base} bg-emerald-100 text-emerald-700`;
-      case 'cancelado':
+      case 'reprovado':
         return `${base} bg-rose-100 text-rose-700`;
       case 'finalizado':
         return `${base} bg-slate-200 text-slate-700`;

@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import { catchError, map, Observable, of, tap, throwError, switchMap } from 'rxjs';
 import { ApiClientService } from '../api/api-client.service';
 import { LoginRequest, StaffSession, TokenResponse } from '../api/api-types';
 import { BrowserStorageService } from '../platform/browser-storage.service';
@@ -27,9 +27,14 @@ export class AuthService {
 
   login(credentials: LoginRequest): Observable<StaffSession> {
     return this.api.login(credentials).pipe(
-      map((token) => this.buildSession(token, credentials.username)),
+      switchMap(token => {
+        if (token.type === 'CLIENT') {
+          return throwError(() => new Error('Credenciais inválidas para acesso administrativo'));
+        }
+
+        return of(this.buildSession(token, credentials.username));
+      }),
       tap((session) => this.persistSession(session)),
-      catchError((error) => throwError(() => error)),
     );
   }
 

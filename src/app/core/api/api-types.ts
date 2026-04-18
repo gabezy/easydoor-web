@@ -20,6 +20,7 @@ export interface TokenResponse {
   refreshToken: string;
   expiresIn: number;
   tokenType: string;
+  type: 'CLIENT' | 'STAFF';
 }
 
 export interface UpdateUserRequest {
@@ -193,7 +194,7 @@ export interface Appointment {
   realEstateAgent?: RealEstateAgent;
   buildingId?: number;
   building?: Building;
-  canceledAt?: string | null;
+  rejectedAt?: string | null;
   approvedAt?: string | null;
   finishedAt?: string | null;
   rating?: number | null;
@@ -201,7 +202,7 @@ export interface Appointment {
   updatedAt?: string | null;
 }
 
-export type AppointmentStatus = 'pendente' | 'aprovado' | 'cancelado' | 'finalizado';
+export type AppointmentStatus = 'pendente' | 'aprovado' | 'reprovado' | 'finalizado';
 export interface AppointmentApprovalRequest {
   approvedUserId: number;
   approved: boolean;

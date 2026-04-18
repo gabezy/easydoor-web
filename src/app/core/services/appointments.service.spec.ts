@@ -29,7 +29,7 @@ describe('AppointmentsService', () => {
       service.deriveStatus({
         id: 1,
         approvedAt: null,
-        canceledAt: null,
+        rejectedAt: null,
         finishedAt: null,
       }),
     ).toBe('pendente');
@@ -37,7 +37,7 @@ describe('AppointmentsService', () => {
 
   it('derives approved, canceled and finished statuses', () => {
     expect(service.deriveStatus({ id: 2, approvedAt: '2025-01-01T10:00:00Z' })).toBe('aprovado');
-    expect(service.deriveStatus({ id: 3, canceledAt: '2025-01-01T10:00:00Z' })).toBe('cancelado');
+    expect(service.deriveStatus({ id: 3, rejectedAt: '2025-01-01T10:00:00Z' })).toBe('cancelado');
     expect(service.deriveStatus({ id: 4, finishedAt: '2025-01-01T10:00:00Z' })).toBe('finalizado');
   });
 });

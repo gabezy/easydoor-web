@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import { catchError, map, Observable, of, tap, throwError, switchMap } from 'rxjs';
 import { ApiClientService } from '../api/api-client.service';
 import { ClientSession, LoginRequest, RegisterRequest, TokenResponse } from '../api/api-types';
 import { BrowserStorageService } from '../platform/browser-storage.service';
@@ -25,7 +25,13 @@ export class ClientAuthService {
 
   login(credentials: LoginRequest): Observable<ClientSession> {
     return this.api.login(credentials).pipe(
-      map((token) => this.buildSession(token, { username: credentials.username })),
+      switchMap(token => {
+        if (token.type === 'STAFF') {
+          return throwError(() => new Error('Credenciais inválidas para acesso de cliente'));
+        }
+
+        return of(this.buildSession(token, { username: credentials.username }));
+      }),
       tap((session) => this.persistSession(session)),
       catchError((error) => throwError(() => error)),
     );

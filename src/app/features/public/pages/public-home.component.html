@@ -7,46 +7,14 @@
         Gestao de imoveis, visitas e relacionamento em um unico fluxo.
       </h1>
       <p class="mt-6 max-w-2xl text-lg leading-8 text-[var(--color-muted)]">
-        A EasyDoor conecta a vitrine publica com a operacao interna para vender e atender com mais velocidade.
+        A EasyDoor conecta a seu imóveis com os clientes de maneira rápida e fácil.
       </p>
       <div class="mt-8 flex flex-wrap gap-4">
-        <a routerLink="/imoveis" class="rounded-full bg-[var(--color-ink)] px-6 py-3 font-medium text-[var(--color-paper)]">Explorar imoveis</a>
+        <a routerLink="/imoveis" class="rounded-full px-6 py-3 font-medium text-[var(--color-paper)]">Explorar imoveis</a>
         <a routerLink="/cadastro" class="rounded-full border border-[var(--color-ink)] px-6 py-3 font-medium">Criar cadastro</a>
       </div>
     </div>
 
-    <div class="grid gap-4">
-      <article class="rounded-[2rem] bg-[var(--color-ink)] p-8 text-[var(--color-paper)] shadow-[0_30px_80px_rgba(13,27,42,0.18)]">
-        <p class="text-sm uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">Visao da operacao</p>
-        <div class="mt-6 grid gap-5 sm:grid-cols-3">
-          <div>
-            <strong class="text-3xl">{{ featuredProperties().length }}</strong>
-            <p class="mt-2 text-sm text-white/70">Imoveis destacados carregados diretamente da API</p>
-          </div>
-          <div>
-            <strong class="text-3xl">API</strong>
-            <p class="mt-2 text-sm text-white/70">Catalogo publico sincronizado sem fallback local</p>
-          </div>
-          <div>
-            <strong class="text-3xl">JWT</strong>
-            <p class="mt-2 text-sm text-white/70">Sessao lida a partir do token entregue pelo backend</p>
-          </div>
-        </div>
-      </article>
-
-      <div class="grid gap-4 sm:grid-cols-2">
-        <article class="rounded-[2rem] bg-white p-6 shadow-[0_20px_50px_rgba(13,27,42,0.08)]">
-          <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Publico</p>
-          <h2 class="mt-3 text-2xl font-semibold">Descubra e agende</h2>
-          <p class="mt-3 text-[var(--color-muted)]">Catalogo claro, cadastro rapido e pedido de visita conectado com o time comercial.</p>
-        </article>
-        <article class="rounded-[2rem] bg-[var(--color-paper)] p-6 shadow-[0_20px_50px_rgba(13,27,42,0.08)]">
-          <p class="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">Equipe</p>
-          <h2 class="mt-3 text-2xl font-semibold">Opera sem perder contexto</h2>
-          <p class="mt-3 text-[var(--color-muted)]">Corretores e administradores acompanham agendamentos, imoveis e usuarios no mesmo fluxo.</p>
-        </article>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -79,7 +47,6 @@
       } @empty {
         <article class="rounded-[2rem] bg-white p-8 shadow-[0_20px_40px_rgba(13,27,42,0.06)] lg:col-span-3">
           <h2 class="text-2xl font-semibold">Nenhum imovel em destaque</h2>
-          <p class="mt-3 text-[var(--color-muted)]">A API ainda nao retornou imoveis para montar a vitrine publica.</p>
         </article>
       }
     </div>

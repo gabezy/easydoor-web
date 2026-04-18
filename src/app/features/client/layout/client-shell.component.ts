@@ -7,6 +7,11 @@ import { ClientAuthService } from '../../../core/auth/client-auth.service';
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './client-shell.component.html',
+  styles: `
+    .activate {
+      color: wheat;
+    }
+  `,
 })
 export class ClientShellComponent {
   private readonly auth = inject(ClientAuthService);

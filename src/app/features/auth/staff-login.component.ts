@@ -38,9 +38,9 @@ export class StaffLoginComponent {
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/staff';
         void this.router.navigateByUrl(returnUrl);
       },
-      error: () => {
+      error: (err) => {
         this.submitting.set(false);
-        this.message.set('Nao foi possivel autenticar. Verifique suas credenciais.');
+        this.message.set(err.message ?? 'Nao foi possivel autenticar. Verifique suas credenciais.');
       },
     });
   }
